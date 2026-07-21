@@ -1,0 +1,64 @@
+{% extends "recipes/base.html" %}
+
+{% block title %}{{ recipe.title }} &mdash; RecipeBox{% endblock %}
+
+{% block content %}
+  <a href="{% url 'recipe_list' %}" class="back-link">&larr; Back to all recipes</a>
+
+  <div class="detail-header">
+    <div>
+      <span class="recipe-card-category">{{ recipe.get_category_display }}</span>
+      <h1 style="margin-top:6px;">{{ recipe.title }}</h1>
+    </div>
+    <div class="detail-actions">
+      <a href="{% url 'recipe_update' recipe.pk %}" class="btn btn-small btn-ghost">Edit</a>
+      <a href="{% url 'recipe_delete' recipe.pk %}" class="btn btn-small btn-danger">Delete</a>
+    </div>
+  </div>
+
+  {% if recipe.description %}
+    <p class="page-subtext">{{ recipe.description }}</p>
+  {% endif %}
+
+  {% if recipe.image_url %}
+    <img src="{{ recipe.image_url }}" alt="{{ recipe.title }}" class="detail-image">
+  {% endif %}
+
+  <div class="detail-meta">
+    <div>
+      <span class="label">Prep Time</span>
+      <span class="value">{{ recipe.prep_time }} min</span>
+    </div>
+    <div>
+      <span class="label">Cook Time</span>
+      <span class="value">{{ recipe.cook_time }} min</span>
+    </div>
+    <div>
+      <span class="label">Total Time</span>
+      <span class="value">{{ recipe.total_time }} min</span>
+    </div>
+    <div>
+      <span class="label">Servings</span>
+      <span class="value">{{ recipe.servings }}</span>
+    </div>
+  </div>
+
+  <div class="detail-sections">
+    <div>
+      <h2>Ingredients</h2>
+      <ul class="ingredient-list">
+        {% for ingredient in recipe.ingredient_list %}
+          <li>{{ ingredient }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2>Instructions</h2>
+      <ol class="instruction-list">
+        {% for step in recipe.instruction_list %}
+          <li>{{ step }}</li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+{% endblock %}

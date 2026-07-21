@@ -1,0 +1,17 @@
+{% extends "recipes/base.html" %}
+
+{% block title %}Delete {{ recipe.title }} &mdash; RecipeBox{% endblock %}
+
+{% block content %}
+  <div class="confirm-card">
+    <h1>Delete &ldquo;{{ recipe.title }}&rdquo;?</h1>
+    <p>This action cannot be undone. The recipe will be permanently removed from your collection.</p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="confirm-actions">
+        <button type="submit" class="btn btn-danger">Yes, Delete It</button>
+        <a href="{% url 'recipe_detail' recipe.pk %}" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

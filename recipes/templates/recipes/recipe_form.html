@@ -1,0 +1,71 @@
+{% extends "recipes/base.html" %}
+
+{% block title %}{{ heading }} &mdash; RecipeBox{% endblock %}
+
+{% block content %}
+  <div class="page-heading">
+    <h1>{{ heading }}</h1>
+  </div>
+  <p class="page-subtext">Fill in the details below. Ingredients and instructions each go one per line.</p>
+
+  <div class="form-card">
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="{{ form.title.id_for_label }}">Title</label>
+        {{ form.title }}
+        {% if form.title.errors %}<div class="form-error">{{ form.title.errors|striptags }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.category.id_for_label }}">Category</label>
+        {{ form.category }}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.description.id_for_label }}">Description</label>
+        {{ form.description }}
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="{{ form.prep_time.id_for_label }}">Prep Time (min)</label>
+          {{ form.prep_time }}
+        </div>
+        <div class="form-group">
+          <label for="{{ form.cook_time.id_for_label }}">Cook Time (min)</label>
+          {{ form.cook_time }}
+        </div>
+        <div class="form-group">
+          <label for="{{ form.servings.id_for_label }}">Servings</label>
+          {{ form.servings }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.ingredients.id_for_label }}">Ingredients</label>
+        {{ form.ingredients }}
+        <div class="form-hint">One ingredient per line.</div>
+        {% if form.ingredients.errors %}<div class="form-error">{{ form.ingredients.errors|striptags }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.instructions.id_for_label }}">Instructions</label>
+        {{ form.instructions }}
+        <div class="form-hint">One step per line.</div>
+        {% if form.instructions.errors %}<div class="form-error">{{ form.instructions.errors|striptags }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.image_url.id_for_label }}">Image URL (optional)</label>
+        {{ form.image_url }}
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{{ submit_label }}</button>
+        <a href="{% url 'recipe_list' %}" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

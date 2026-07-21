@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Recipe Box{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'recipes/css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="{% url 'recipe_list' %}" class="site-title">Recipe<span>Box</span></a>
+      <a href="{% url 'recipe_create' %}" class="btn btn-primary">+ New Recipe</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      RecipeBox &mdash; a minimalist recipe manager built with Django
+    </div>
+  </footer>
+</body>
+</html>
